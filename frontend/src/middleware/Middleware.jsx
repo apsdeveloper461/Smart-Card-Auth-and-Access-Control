@@ -11,7 +11,7 @@ export const Middleware = ({children}) => {
        }
        setTimeout(()=>{
         setIsLoading(false)
-       },2000)
+       },5000)
        
     },[])
 if(isLoading){

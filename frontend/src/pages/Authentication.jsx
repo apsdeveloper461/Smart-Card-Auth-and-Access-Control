@@ -19,8 +19,11 @@ export const Authentication = () => {
     const result=await reponse.json()
     console.log(result)
     if(result.status=="OK"){
-        localStorage.setItem("token",result.challange)
-        navigate("/")
+      console.log(result)
+        localStorage.setItem("token",result.challenge)
+        setTimeout(() => {
+          navigate("/")
+        }, 1000)
 
     }else{
       alert("Authentication failed")

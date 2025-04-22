@@ -10,7 +10,7 @@ const Home = () => {
 
   const handleEncrypt = () => {
     const encrypted = CryptoJS.AES.encrypt(inputData, 'secret-key').toString();
-    setEncryptedData("U2FsdGVkX1/FoKZpzz8eM5MFrwhcKfIUSxH7XIlBO1E=U2FsdGVkX1/DGCJnCjS0WibetDE4pGHe0hLUqkpk38w=U2FsdGVkX1/FoKZpzz8eM5MFrwhcKfIUSxH7XIlBO1E=U2FsdGVkX1/DGCJnCjS0WibetDE4pGHe0hLUqkpk38w="+encrypted);
+    setEncryptedData("U2FsdGVkX1/FoKZpzz8e="+encrypted+"M5MFrwhcKfIUSxH7XIlBO1E=U2FsdGVkX1/DGCJnCjS0WibetDE4pGHe0hLUqkpk38w=U2FsdGVkX1/FoKZpzz8eM5MFrwhcKfIUSxH7XIlBO1E=U2FsdGVkX1/DGCJnCjS0WibetDE4pGHe0hLUqkpk38w");
     setreal(encrypted)
   };
 
