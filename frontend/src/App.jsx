@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Authentication } from './pages/Authentication'
+import { BrowserRouter, Route, Router, Routes } from 'react-router-dom'
+import { Middleware } from './middleware/Middleware'
+import Home from './pages/Home'
 
 function App() {
-useEffect(()=>{
-  fetch("http://localhost:5000/api/hello").then((res)=>res.json()).then((data)=>{
-    console.log(data)
-  }).catch((err)=>{
-    console.log(err)
-  })
-},[])
+
   return (
     <>
-    <Authentication/>
+    <BrowserRouter>
+    <Routes>
+    <Route path="/authneticate" element={<Authentication/>}/>
+    <Route path="/" element={<Middleware><Home/></Middleware>}/>
+    </Routes>
+    </BrowserRouter>
     </>
   )
 }

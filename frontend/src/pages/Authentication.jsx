@@ -1,12 +1,30 @@
 import React from 'react'
+
 import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom';
 
 export const Authentication = () => {
   const { register, handleSubmit, formState: { errors } } = useForm()
-
-  const onSubmit = (data) => {
+    const navigate=useNavigate();
+  const onSubmit = async(data) => {
     console.log(data)
     // Handle authentication logic here
+    const reponse=await fetch("http://localhost:5000/api/authenticate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    })
+    const result=await reponse.json()
+    console.log(result)
+    if(result.status=="OK"){
+        localStorage.setItem("token",result.challange)
+        navigate("/")
+
+    }else{
+      alert("Authentication failed")
+    }
   }
 
   return (
